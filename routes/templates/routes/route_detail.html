@@ -1,0 +1,37 @@
+{% extends 'routes/layout.html' %}
+
+{% block title %}Route Detail{% endblock %}
+
+{% block content %}
+  <h1>{{ route.origin.name }} → {{ route.destination.name }}</h1>
+  <p><strong>From:</strong> {{ route.origin.name }} ({{ route.origin.city }})</p>
+  <p><strong>To:</strong> {{ route.destination.name }} ({{ route.destination.city }})</p>
+  <p><strong>Duration:</strong> {{ route.duration }} minutes</p>
+
+  <h3>Passengers ({{ passengers.count }})</h3>
+  <ul class="list-group mb-3">
+    {% for p in passengers %}
+      <li class="list-group-item">{{ p.username }}</li>
+    {% empty %}
+      <li class="list-group-item">No passengers yet.</li>
+    {% endfor %}
+  </ul>
+
+  {% if user.is_authenticated %}
+    {% if is_booked %}
+      <form method="post" action="{% url 'routes:unbook' route.id %}">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Unbook</button>
+      </form>
+    {% else %}
+      <form method="post" action="{% url 'routes:book' route.id %}">
+        {% csrf_token %}
+        <button class="btn btn-primary" type="submit">Book</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <p><a href="{% url 'login' %}">Log in to book</a></p>
+  {% endif %}
+
+  <p class="mt-3"><a href="{% url 'routes:index' %}">Back to all routes</a></p>
+{% endblock %}

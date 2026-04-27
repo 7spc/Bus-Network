@@ -1,0 +1,21 @@
+{% extends 'routes/layout.html' %}
+
+{% block title %}All Routes{% endblock %}
+
+{% block content %}
+  <h1>All Routes</h1>
+  <div class="list-group">
+    {% for route in routes %}
+      <a href="{% url 'routes:route_detail' route.id %}" class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">{{ route.origin.name }} → {{ route.destination.name }}</h5>
+          <small>{{ route.duration }} min</small>
+        </div>
+        <p class="mb-1">{{ route.origin.city }} → {{ route.destination.city }}</p>
+        <small>{{ route.passengers.count }} passengers</small>
+      </a>
+    {% empty %}
+      <p>No routes available.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
